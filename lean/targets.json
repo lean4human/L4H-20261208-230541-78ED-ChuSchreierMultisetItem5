@@ -9,5 +9,38 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-230541-78ED-ChuSchreierMultisetItem5",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a_n=|A^{(2)}_{3,2,n}|$ count the admissible submultisets defined below. Show that\n\n$$\n(a_1,\\ldots,a_7)=(0,1,1,2,3,5,8).\n$$\n\nand that for every integer $n\\ge 8$,\n\n$$\na_n=a_{n-1}+2a_{n-4}+a_{n-5}+a_{n-6}+a_{n-7}.\n$$",
+          "title": "Chu et al., §5 item 5: the Schreier multiset recurrence for (s,p,q) = (2,3,2)",
+          "value": "The initial values and the seven-lag recurrence determine all counts using a fixed number of integer operations per new term."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a_n=|A^{(2)}_{3,2,n}|$ 为下述符合条件的子多重集个数。证明\n\n$$\n(a_1,\\ldots,a_7)=(0,1,1,2,3,5,8).\n$$\n\n并且对每个整数 $n\\ge 8$，有\n\n$$\na_n=a_{n-1}+2a_{n-4}+a_{n-5}+a_{n-6}+a_{n-7}.\n$$",
+          "title": "Chu 等人论文第 5 节第 5 项的 Schreier 多重集递推猜想（s,p,q）=（2,3,2）",
+          "value": "有了这七个初值和最大滞后为七的递推，每求一个新计数只需固定次数的整数运算。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hùng Việt Chu",
+          "Yubo Geng",
+          "Julian King",
+          "Steven J. Miller",
+          "Garrett Tresch",
+          "Zachary Louis Vasseur"
+        ],
+        "locator": "INTEGERS 26 (2026), #A53, §5 item 5, printed p. 20. The counting family is defined on printed p. 19. arXiv:2509.05158v1, §5 item (5).",
+        "path": "README.md",
+        "prior_credit": "Chu, Geng, King, Miller, Tresch and Vasseur give sample values and conjecture the recurrence in arXiv v1 and the journal article. The pinned TrureTuring declaration item5_positive proves the recurrence throughout the positive-index range beginning at n = 8. The first seven counts also follow from its composition-count formula in problem2_positive.",
+        "revision": "12d0c7001912baa3ad4de8393830f6a11898c5ad",
+        "sha256": "1a0e80c400fface7f6dae23e3574ec794ee93235a879163218f0601cbb1bed1d"
+      },
+      "state": "preparing",
+      "target_digest": "39a370a0f60b125678ecf6c622536344e3b7ef7e5a1a1c95366a676e64f0b19a"
+    }
+  }
 }
