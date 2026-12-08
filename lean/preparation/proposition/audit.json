@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source sequence begins at n = 1. Because the largest lag is seven, n = 8 is the first recurrence index for which every referenced index is positive. At n = 1 the interval below n is empty, and the unique submultiset containing n fails the inequality.",
+      "clause": "ground-multiplicities",
+      "conclusion": "A submultiset has multiplicity at most two below n, at most one at n, and zero at every other value.",
+      "definitions": "The inclusive interval contributes each integer from 1 to n−1 once before bind replaces it by a multiset of two copies. The added singleton contributes one n.",
+      "dependencies": "The source specifies the multiset family in Section 5 on printed page 19. Mathlib provides the finite interval, multiset operations, submultiset powerset, finite support, minimum and cardinalities.",
+      "hypotheses": "All indices used by the initial values and recurrence are positive. The lower interval and singleton have disjoint supports there.",
+      "nonvacuity": "At n = 2, the singleton {2} is admissible because 4 is at least 3. At n = 8 the formula applies to already specified indices and yields 8 + 2·2 + 1 + 1 + 0 = 14, the next printed count.",
+      "quantifiers": "The ground multiset is formed for every positive natural-number index used in the target.",
+      "scope_and_credit": "Item 5 fixes (s,p,q) = (2,3,2). Items 1 through 4 use (2,1,2), (2,1,3), (2,1,4), and (2,1,5). The subsequent Problem 2 asks for a recurrence for arbitrary positive (s,p,q), and Problem 1 permits arbitrary multiplicity arrays. Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch, and Zachary Louis Vasseur give the data and conjecture the recurrence in arXiv v1, submitted on 5 September 2025, and in the journal article, published on 1 May 2026. The subsequent TrureTuring formalization at 28ebd83de70cc263bb273b1f5140cffafc25301c proves the recurrence in item5_positive and gives the composition-count formula for the first seven terms in problem2_positive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source sequence begins at n = 1. Because the largest lag is seven, n = 8 is the first recurrence index for which every referenced index is positive. At n = 1 the interval below n is empty, and the unique submultiset containing n fails the inequality.",
+      "clause": "admissible-submultisets",
+      "conclusion": "Each admissible multiplicity choice contributes once because powerset.toFinset identifies equal multisets.",
+      "definitions": "The inner F.card counts occurrences. F.toFinset is its support and has the same minimum as the nonempty multiset F. The outer cardinality counts distinct submultisets.",
+      "dependencies": "The source specifies the multiset family in Section 5 on printed page 19. Mathlib provides the finite interval, multiset operations, submultiset powerset, finite support, minimum and cardinalities.",
+      "hypotheses": "Membership of n supplies the required nonempty support and forces its sole occurrence in F. The inequality is the stated bound with q = 2 and p = 3.",
+      "nonvacuity": "At n = 2, the singleton {2} is admissible because 4 is at least 3. At n = 8 the formula applies to already specified indices and yields 8 + 2·2 + 1 + 1 + 0 = 14, the next printed count.",
+      "quantifiers": "The filter ranges over every distinct submultiset of the specified ground multiset at each index.",
+      "scope_and_credit": "Item 5 fixes (s,p,q) = (2,3,2). Items 1 through 4 use (2,1,2), (2,1,3), (2,1,4), and (2,1,5). The subsequent Problem 2 asks for a recurrence for arbitrary positive (s,p,q), and Problem 1 permits arbitrary multiplicity arrays. Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch, and Zachary Louis Vasseur give the data and conjecture the recurrence in arXiv v1, submitted on 5 September 2025, and in the journal article, published on 1 May 2026. The subsequent TrureTuring formalization at 28ebd83de70cc263bb273b1f5140cffafc25301c proves the recurrence in item5_positive and gives the composition-count formula for the first seven terms in problem2_positive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source sequence begins at n = 1. Because the largest lag is seven, n = 8 is the first recurrence index for which every referenced index is positive. At n = 1 the interval below n is empty, and the unique submultiset containing n fails the inequality.",
+      "clause": "first-seven-counts",
+      "conclusion": "The seven equalities reproduce the first seven counts on page 20, sufficient to start the displayed recurrence.",
+      "definitions": "The local sequence a is ChuSchreierItem5.count and its values are the family cardinalities.",
+      "dependencies": "The source specifies the multiset family in Section 5 on printed page 19. Mathlib provides the finite interval, multiset operations, submultiset powerset, finite support, minimum and cardinalities.",
+      "hypotheses": "The sequence starts at one and each of these seven inputs uses the same fixed multiset parameters.",
+      "nonvacuity": "At n = 2, the singleton {2} is admissible because 4 is at least 3. At n = 8 the formula applies to already specified indices and yields 8 + 2·2 + 1 + 1 + 0 = 14, the next printed count.",
+      "quantifiers": "The first conjunct specifies the seven consecutive positive indices individually.",
+      "scope_and_credit": "Item 5 fixes (s,p,q) = (2,3,2). Items 1 through 4 use (2,1,2), (2,1,3), (2,1,4), and (2,1,5). The subsequent Problem 2 asks for a recurrence for arbitrary positive (s,p,q), and Problem 1 permits arbitrary multiplicity arrays. Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch, and Zachary Louis Vasseur give the data and conjecture the recurrence in arXiv v1, submitted on 5 September 2025, and in the journal article, published on 1 May 2026. The subsequent TrureTuring formalization at 28ebd83de70cc263bb273b1f5140cffafc25301c proves the recurrence in item5_positive and gives the composition-count formula for the first seven terms in problem2_positive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source sequence begins at n = 1. Because the largest lag is seven, n = 8 is the first recurrence index for which every referenced index is positive. At n = 1 the interval below n is empty, and the unique submultiset containing n fails the inequality.",
+      "clause": "positive-index-recurrence",
+      "conclusion": "The coefficients of lags 1, 4, 5, 6 and 7 are 1, 2, 1, 1 and 1, in the same order as item 5.",
+      "definitions": "The applied lag indices are n−1, n−4, n−5, n−6 and n−7. Each is positive, so natural subtraction gives the same index as integer subtraction.",
+      "dependencies": "The source specifies the multiset family in Section 5 on printed page 19. Mathlib provides the finite interval, multiset operations, submultiset powerset, finite support, minimum and cardinalities.",
+      "hypotheses": "The only recurrence threshold is 8 ≤ n, the first index allowing all lags in the sequence specified by the source.",
+      "nonvacuity": "At n = 2, the singleton {2} is admissible because 4 is at least 3. At n = 8 the formula applies to already specified indices and yields 8 + 2·2 + 1 + 1 + 0 = 14, the next printed count.",
+      "quantifiers": "The universal natural-number quantifier under 8 ≤ n represents all integer indices n at least eight.",
+      "scope_and_credit": "Item 5 fixes (s,p,q) = (2,3,2). Items 1 through 4 use (2,1,2), (2,1,3), (2,1,4), and (2,1,5). The subsequent Problem 2 asks for a recurrence for arbitrary positive (s,p,q), and Problem 1 permits arbitrary multiplicity arrays. Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch, and Zachary Louis Vasseur give the data and conjecture the recurrence in arXiv v1, submitted on 5 September 2025, and in the journal article, published on 1 May 2026. The subsequent TrureTuring formalization at 28ebd83de70cc263bb273b1f5140cffafc25301c proves the recurrence in item5_positive and gives the composition-count formula for the first seven terms in problem2_positive.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e42777512fcf30c6918d3fb94729511ab87f248349f5830b2df96d73fde56cb3",
+  "repository": "lean4human/L4H-20261208-230541-78ED-ChuSchreierMultisetItem5",
+  "reviewer_operation": "site-review-gv8QEagXu4TOAXrsP6Qz8TaVwE0VDWlRbowi0ddHf6o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "INTEGERS 26 (2026), #A53, Section 5, definition on printed page 19 and item 5 on printed page 20. arXiv:2509.05158v1, Section 5 item (5), gives the same family, data and recurrence. The journal and first arXiv version label these recurrences conjectural and give the same sixteen sample values. Lean formalizes the printed count definition, the initial segment needed to start the recurrence, and the exact recurrence at every index for which all displayed lags are positive. The remaining nine sample values follow by iteration. The original general counting formula and the later TrureTuring proof have distinct bibliographic roles.",
+  "source_digest": "1a0e80c400fface7f6dae23e3574ec794ee93235a879163218f0601cbb1bed1d",
+  "target_id": "proposition"
+}
